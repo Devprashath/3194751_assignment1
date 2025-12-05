@@ -1,11 +1,25 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import Layout from '../components/Layout.astro';
 ---
 
-<Layout>
-	<Welcome />
+<Layout title="Home">
+    <div class="hero">
+        <h1>Music for Everyone</h1>
+        <p>Millions of songs. No credit card needed.</p>
+    </div>
+
+    <div class="grid">
+        <div class="card">
+            <h3>Discover New Music</h3>
+            <p>Explore millions of tracks from artists around the world. Find your new favorite song today.</p>
+        </div>
+        <div class="card">
+            <h3>Create Playlists</h3>
+            <p>Build the perfect playlist for any moment. Share with friends and discover what they're listening to.</p>
+        </div>
+        <div class="card">
+            <h3>Listen Anywhere</h3>
+            <p>Take your music with you. Available on mobile, tablet, desktop, and more.</p>
+        </div>
+    </div>
 </Layout>

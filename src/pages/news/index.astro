@@ -1,0 +1,66 @@
+---
+import Layout from '../../components/Layout.astro';
+
+const posts = await Astro.glob('../../content/blog/*.md');
+---
+
+<Layout title="News">
+    <h2>Latest News</h2>
+
+    <div class="blog-posts">
+        {posts.map((post) => (
+            <a href={`/news/${post.frontmatter.slug}`} class="blog-post">
+                <div class="date">{post.frontmatter.date}</div>
+                <h3>{post.frontmatter.title}</h3>
+                <p class="excerpt">{post.frontmatter.excerpt}</p>
+                <span class="read-more">Read More →</span>
+            </a>
+        ))}
+    </div>
+</Layout>
+
+<style>
+    .blog-posts {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .blog-post {
+        background-color: #181818;
+        padding: 30px;
+        border-radius: 8px;
+        text-decoration: none;
+        color: inherit;
+        display: block;
+        transition: all 0.3s ease;
+    }
+
+    .blog-post:hover {
+        background-color: #282828;
+        transform: translateY(-2px);
+    }
+
+    .date {
+        color: #8532E3;
+        font-size: 14px;
+        margin-bottom: 10px;
+    }
+
+    .blog-post h3 {
+        font-size: 24px;
+        margin-bottom: 15px;
+        color: #ffffff;
+    }
+
+    .excerpt {
+        color: #b3b3b3;
+        line-height: 1.6;
+        margin-bottom: 15px;
+    }
+
+    .read-more {
+        color: #8532E3;
+        font-weight: 600;
+    }
+</style>

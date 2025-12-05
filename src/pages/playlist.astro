@@ -1,0 +1,86 @@
+---
+import Layout from '../components/Layout.astro';
+---
+
+<Layout title="Playlist">
+    <div class="playlist-header">
+        <h2>My Playlist</h2>
+        <button class="shuffle-btn" id="shuffleBtn">🔀 Shuffle</button>
+    </div>
+
+    <div class="add-song-section">
+        <h3>Add Your Song</h3>
+        <div class="input-group">
+            <input type="text" id="songInput" placeholder="Enter song title...">
+            <button class="add-btn" id="addBtn">+ Add</button>
+        </div>
+    </div>
+
+    <div class="playlist-container">
+        <div class="playlist-info">
+            <span id="songCount">10 songs</span>
+        </div>
+        <div id="songList"></div>
+    </div>
+</Layout>
+
+<script>
+    let songs = [
+        "Blinding Lights - The Weeknd",
+        "Shape of You - Ed Sheeran",
+        "Someone Like You - Adele",
+        "Bohemian Rhapsody - Queen",
+        "Hotel California - Eagles",
+        "Imagine - John Lennon",
+        "Sweet Child O' Mine - Guns N' Roses",
+        "Billie Jean - Michael Jackson",
+        "Wonderwall - Oasis",
+        "Smells Like Teen Spirit - Nirvana"
+    ];
+
+    function renderPlaylist() {
+        const songList = document.getElementById('songList');
+        songList.innerHTML = '';
+        
+        songs.forEach(function(song, index) {
+            const songItem = document.createElement('div');
+            songItem.className = 'song-item';
+            songItem.innerHTML = '<div class="song-number">' + (index + 1) + '</div>' +
+                '<div class="song-title">' + song + '</div>';
+            songList.appendChild(songItem);
+        });
+        
+        document.getElementById('songCount').textContent = songs.length + ' songs';
+    }
+
+    function shufflePlaylist() {
+        for (let i = songs.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            let temp = songs[i];
+            songs[i] = songs[j];
+            songs[j] = temp;
+        }
+        renderPlaylist();
+    }
+
+    function addSong() {
+        const input = document.getElementById('songInput');
+        const songTitle = input.value.trim();
+        
+        if (songTitle) {
+            songs.push(songTitle);
+            input.value = '';
+            renderPlaylist();
+        }
+    }
+
+    document.getElementById('shuffleBtn').addEventListener('click', shufflePlaylist);
+    document.getElementById('addBtn').addEventListener('click', addSong);
+    document.getElementById('songInput').addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') {
+            addSong();
+        }
+    });
+
+    renderPlaylist();
+</script>
